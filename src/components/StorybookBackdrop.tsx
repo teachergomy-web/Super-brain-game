@@ -19,7 +19,7 @@ export const StorybookBackdrop: React.FC<StorybookBackdropProps> = ({
 
   return (
     <div
-      className={`pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-gradient-to-b ${gradientClass}`}
+      className={`pointer-events-none absolute inset-0 z-0 overflow-hidden bg-gradient-to-b ${gradientClass}`}
       aria-hidden="true"
     >
       {/* 柔和陽光光暈 */}

@@ -77,7 +77,7 @@ export default function App() {
         : 'sky';
 
   return (
-    <div className="relative flex h-screen w-screen flex-col overflow-hidden">
+    <div className="relative isolate flex h-dvh w-full flex-col overflow-hidden pb-[env(safe-area-inset-bottom)]">
       {/* 非首頁時呈現柔和童話背景；首頁則由融合式 16:9 主視覺全版填滿 */}
       {screen !== 'HOME' && <StorybookBackdrop variant={backdropVariant} />}
 
@@ -86,7 +86,7 @@ export default function App() {
         type="button"
         onClick={handleToggleFullscreen}
         aria-label={isFullscreen ? '結束全螢幕' : '全螢幕播放'}
-        className="fixed top-4 right-4 z-30 flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl bg-white/85 px-3.5 py-2 text-sm font-bold text-slate-800 shadow-sm ring-1 ring-slate-200/90 backdrop-blur-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-sky-500"
+        className="fixed top-3 right-3 z-30 flex min-h-[42px] cursor-pointer items-center gap-1.5 rounded-xl bg-white/90 px-3.5 py-2 text-sm font-bold text-slate-800 shadow-sm ring-1 ring-slate-200/90 backdrop-blur-md transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-sky-500"
       >
         {isFullscreen ? (
           <>
@@ -101,7 +101,7 @@ export default function App() {
         )}
       </button>
 
-      <div className="relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto">
+      <div className="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden">
         {screen === 'HOME' && (
           <HomeView onSelectChallenge={(target) => setScreen(target)} />
         )}

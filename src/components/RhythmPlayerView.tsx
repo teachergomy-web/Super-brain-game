@@ -235,7 +235,7 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
   );
 
   return (
-    <main className="mx-auto flex h-full w-full max-w-[1380px] flex-1 flex-col justify-between gap-3 px-5 py-4 lg:gap-4 lg:px-10 lg:py-5">
+    <main className="mx-auto flex h-full min-h-0 w-full max-w-[1380px] flex-1 flex-col justify-between gap-2 overflow-hidden px-4 py-2.5 lg:gap-3 lg:px-8 lg:py-3.5">
       {/* 3 秒倒數覆蓋層（由老師按下「倒數開始」手動觸發） */}
       {phase === 'countdown' && (
         <CountdownOverlay
@@ -247,27 +247,27 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
       )}
 
       {/* 頂部精簡影片標題列 */}
-      <header className="flex shrink-0 flex-wrap items-baseline justify-between gap-3 pr-24">
-        <div className="flex flex-wrap items-baseline gap-3">
+      <header className="flex shrink-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pr-28">
+        <div className="flex flex-wrap items-baseline gap-2.5">
           <span
-            className="font-display text-xl font-black lg:text-2xl"
+            className="font-display text-lg font-black lg:text-xl"
             style={{ color: currentVideo.accentHex }}
           >
             {currentVideo.videoLabel}（{currentVideo.id} / 3）
           </span>
-          <h1 className="font-display text-3xl font-black text-[#0B1D3A] lg:text-4xl">
+          <h1 className="font-display text-2xl font-black text-[#0B1D3A] lg:text-3xl">
             {currentVideo.displayName}
           </h1>
         </div>
 
-        <p className="text-base font-bold text-slate-700 lg:text-lg">
+        <p className="text-sm font-bold text-slate-700 lg:text-base">
           {currentVideo.rule}
         </p>
       </header>
 
-      {/* 核心 16:9 影片顯示區域 */}
-      <section className="relative flex min-h-0 flex-1 items-center justify-center">
-        <div className="relative aspect-video h-full max-h-full w-auto max-w-full overflow-hidden rounded-[2rem] bg-slate-950 shadow-[0_16px_40px_-12px_rgba(15,23,42,0.28)] ring-4 ring-white/85">
+      {/* 核心 16:9 影片顯示區域（以 container-type: size 精準等比縮放，永不擠壓或裁切底部控制列） */}
+      <section className="video-stage-container relative flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden">
+        <div className="video-stage-box relative overflow-hidden rounded-[1.5rem] bg-slate-950 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.28)] ring-4 ring-white/85 lg:rounded-[2rem]">
           {/* ================================================================
               【★ 影片實際播放位置（外部剪映影片會在此載入播放）★】
               路徑設定位置：src/config/gameData.ts -> VIDEO_UPLOAD_SLOTS
@@ -303,8 +303,8 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
 
           {/* 僅在確實未匯入影片（載入錯誤）時顯示佔位畫面，避免影片載入中誤判成佔位畫面 */}
           {mediaMode === 'placeholder' && (
-            <div className="flex h-full w-full flex-col items-center justify-between bg-gradient-to-br from-[#F4FAFF] via-[#FFFFFF] to-[#FFF9EE] p-6 text-center lg:p-10">
-              <div className="flex w-full items-center justify-between border-b border-slate-200/80 pb-3 text-sm font-bold text-slate-500 lg:text-base">
+            <div className="flex h-full w-full flex-col items-center justify-between bg-gradient-to-br from-[#F4FAFF] via-[#FFFFFF] to-[#FFF9EE] p-5 text-center lg:p-8">
+              <div className="flex w-full items-center justify-between border-b border-slate-200/80 pb-2 text-xs font-bold text-slate-500 lg:text-sm">
                 <span className="flex items-center gap-2 text-[#0B1D3A]">
                   <Film
                     className="h-5 w-5"
@@ -317,25 +317,25 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
                 </span>
               </div>
 
-              <div className="my-auto flex flex-col items-center gap-4">
+              <div className="my-auto flex flex-col items-center gap-3">
                 <div
-                  className="font-display flex h-24 w-24 items-center justify-center rounded-[1.75rem] text-white shadow-md lg:h-28 lg:w-28"
+                  className="font-display flex h-20 w-20 items-center justify-center rounded-[1.5rem] text-white shadow-md lg:h-24 lg:w-24"
                   style={{ backgroundColor: currentVideo.accentHex }}
                 >
-                  <Film className="h-12 w-12 lg:h-14 lg:w-14" />
+                  <Film className="h-10 w-10 lg:h-12 lg:w-12" />
                 </div>
 
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-1">
                   <p
-                    className="font-display text-xl font-black lg:text-2xl"
+                    className="font-display text-lg font-black lg:text-2xl"
                     style={{ color: currentVideo.accentHex }}
                   >
                     {currentVideo.videoLabel} · 播放倍數：{playbackRate}x
                   </p>
-                  <h2 className="font-display text-3xl font-black text-[#0B1D3A] lg:text-5xl">
+                  <h2 className="font-display text-2xl font-black text-[#0B1D3A] lg:text-4xl">
                     {currentVideo.displayName}
                   </h2>
-                  <p className="mt-1 text-base font-bold text-slate-600 lg:text-xl">
+                  <p className="mt-1 text-sm font-bold text-slate-600 lg:text-lg">
                     {phase === 'playing'
                       ? '佔位影片播放中（匯入剪映影片後將直接顯示正式影片內容）'
                       : phase === 'paused'
@@ -346,8 +346,8 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
               </div>
 
               {/* 佔位播放進度條 */}
-              <div className="flex w-full max-w-2xl flex-col gap-2">
-                <div className="h-3.5 w-full overflow-hidden rounded-full bg-slate-200">
+              <div className="flex w-full max-w-2xl flex-col gap-1.5">
+                <div className="h-3 w-full overflow-hidden rounded-full bg-slate-200">
                   <div
                     className="h-full rounded-full transition-all duration-200"
                     style={{
@@ -356,7 +356,7 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
                     }}
                   />
                 </div>
-                <div className="flex items-center justify-between text-sm font-bold text-slate-500 tabular-nums">
+                <div className="flex items-center justify-between text-xs font-bold text-slate-500 tabular-nums lg:text-sm">
                   <span>{formatSeconds(placeholderElapsed)}</span>
                   <span>{formatSeconds(currentVideo.placeholderDurationSec)}</span>
                 </div>
@@ -366,20 +366,20 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
 
           {/* 影片播放準備畫面（每支影片開始前停留於此，等待老師按下「倒數開始」） */}
           {phase === 'ready' && (
-            <div className="animate-pop-in absolute inset-0 z-10 flex flex-col items-center justify-center gap-5 bg-gradient-to-br from-[#EDF8FF]/96 via-[#FFFFFF]/96 to-[#FFF9EE]/96 p-8 text-center backdrop-blur-sm">
+            <div className="animate-pop-in absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#EDF8FF]/96 via-[#FFFFFF]/96 to-[#FFF9EE]/96 p-6 text-center backdrop-blur-sm lg:gap-4 lg:p-8">
               <p
-                className="font-display text-2xl font-black tracking-wider lg:text-3xl"
+                className="font-display text-xl font-black tracking-wider lg:text-3xl"
                 style={{ color: currentVideo.accentHex }}
               >
                 {currentVideo.videoLabel} · 準備播放
               </p>
-              <h2 className="font-display text-5xl font-black text-[#0B1D3A] lg:text-6xl">
+              <h2 className="font-display text-4xl font-black text-[#0B1D3A] lg:text-6xl">
                 {currentVideo.displayName}
               </h2>
-              <p className="max-w-2xl text-xl font-bold text-slate-700 lg:text-2xl">
+              <p className="max-w-2xl text-lg font-bold text-slate-700 lg:text-2xl">
                 {currentVideo.rule}
               </p>
-              <p className="mt-2 text-base font-bold text-slate-500 lg:text-lg">
+              <p className="mt-1 text-sm font-bold text-slate-500 lg:text-lg">
                 請點選下方「倒數開始」，進行 3、2、1 倒數後開始播放
               </p>
             </div>
@@ -388,7 +388,7 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
           {/* 暫停提示畫面 */}
           {phase === 'paused' && (
             <div className="animate-pop-in absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#0B1D3A]/68 p-6 text-center backdrop-blur-xs">
-              <p className="font-display text-4xl font-black text-white lg:text-5xl">
+              <p className="font-display text-3xl font-black text-white lg:text-5xl">
                 {autoplayBlocked ? '請點擊下方「繼續播放」開始影片' : '影片已暫停'}
               </p>
             </div>
@@ -396,23 +396,23 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
 
           {/* 影片播放完成提示畫面（第一、二支影片結束後停止於此，等待老師操作） */}
           {phase === 'ended' && (
-            <div className="animate-pop-in absolute inset-0 z-10 flex flex-col items-center justify-center gap-5 bg-[#0B1D3A]/82 p-8 text-center backdrop-blur-sm">
+            <div className="animate-pop-in absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 bg-[#0B1D3A]/82 p-6 text-center backdrop-blur-sm lg:gap-5 lg:p-8">
               <div
-                className="flex h-20 w-20 items-center justify-center rounded-3xl text-white shadow-lg"
+                className="flex h-16 w-16 items-center justify-center rounded-3xl text-white shadow-lg lg:h-20 lg:w-20"
                 style={{ backgroundColor: currentVideo.accentHex }}
               >
-                <CheckCircle2 className="h-12 w-12" />
+                <CheckCircle2 className="h-10 w-10 lg:h-12 lg:w-12" />
               </div>
 
-              <div className="flex flex-col gap-2">
-                <p className="font-display text-xl font-bold text-amber-300 lg:text-2xl">
+              <div className="flex flex-col gap-1.5">
+                <p className="font-display text-lg font-bold text-amber-300 lg:text-2xl">
                   影片播放完成
                 </p>
-                <h2 className="font-display text-4xl font-black text-white lg:text-5xl">
+                <h2 className="font-display text-3xl font-black text-white lg:text-5xl">
                   {currentVideo.videoLabel}：{currentVideo.displayName} 完成！
                 </h2>
                 {nextVideo && (
-                  <p className="mt-1 text-xl font-bold text-slate-200 lg:text-2xl">
+                  <p className="mt-1 text-lg font-bold text-slate-200 lg:text-2xl">
                     下一個主題：{nextVideo.displayName}
                   </p>
                 )}
@@ -425,10 +425,10 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
       {/* 固定顯示於影片下方的教師控制列（含倍數調整 0.75 / 1 / 1.25 / 1.5） */}
       <footer
         aria-label="教師影片控制列"
-        className="storybook-panel flex shrink-0 flex-wrap items-center justify-between gap-3 rounded-[1.5rem] px-4 py-3 lg:gap-4 lg:px-6"
+        className="storybook-panel flex shrink-0 flex-wrap items-center justify-between gap-2.5 rounded-[1.25rem] px-3.5 py-2.5 lg:gap-3 lg:rounded-[1.5rem] lg:px-5 lg:py-3"
       >
         {/* 左側／主操作按鈕群 */}
-        <div className="flex flex-wrap items-center justify-center gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 lg:gap-3">
           {/* 狀態 1：影片未開始（準備畫面）→ 顯示「倒數開始」與「返回首頁」 */}
           {(phase === 'ready' || phase === 'countdown') && (
             <>
@@ -436,16 +436,16 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
                 type="button"
                 onClick={handleStartCountdown}
                 disabled={phase === 'countdown'}
-                className="storybook-btn flex min-h-[54px] cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-2xl bg-[#FF6B4A] px-8 py-3 text-xl font-black text-white shadow-[0_5px_0_#C93F21] hover:bg-[#F35B39] disabled:opacity-50 lg:text-2xl"
+                className="storybook-btn flex min-h-[48px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-2xl bg-[#FF6B4A] px-7 py-2.5 text-lg font-black text-white shadow-[0_5px_0_#C93F21] hover:bg-[#F35B39] disabled:opacity-50 lg:min-h-[52px] lg:text-xl"
               >
-                <Play className="h-6 w-6 fill-current" />
+                <Play className="h-5 w-5 fill-current lg:h-6 lg:w-6" />
                 <span>倒數開始</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleBackHome}
-                className="storybook-btn flex min-h-[54px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-2xl bg-white px-6 py-3 text-lg font-bold text-slate-700 shadow-[0_5px_0_#CBD5E1] ring-2 ring-slate-200 lg:text-xl"
+                className="storybook-btn flex min-h-[48px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-2xl bg-white px-5 py-2.5 text-base font-bold text-slate-700 shadow-[0_5px_0_#CBD5E1] ring-2 ring-slate-200 lg:min-h-[52px] lg:text-lg"
               >
                 <Home className="h-5 w-5" />
                 <span>返回首頁</span>
@@ -460,7 +460,7 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
                 <button
                   type="button"
                   onClick={handlePause}
-                  className="storybook-btn flex min-h-[54px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-2xl bg-[#F59E0B] px-6 py-3 text-lg font-black text-white shadow-[0_5px_0_#B45309] lg:text-xl"
+                  className="storybook-btn flex min-h-[48px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-2xl bg-[#F59E0B] px-5 py-2.5 text-base font-black text-white shadow-[0_5px_0_#B45309] lg:min-h-[52px] lg:px-6 lg:text-lg"
                 >
                   <Pause className="h-5 w-5 fill-current" />
                   <span>暫停影片</span>
@@ -469,7 +469,7 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
                 <button
                   type="button"
                   onClick={handleResume}
-                  className="storybook-btn flex min-h-[54px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-2xl bg-[#10B981] px-6 py-3 text-lg font-black text-white shadow-[0_5px_0_#047857] lg:text-xl"
+                  className="storybook-btn flex min-h-[48px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-2xl bg-[#10B981] px-5 py-2.5 text-base font-black text-white shadow-[0_5px_0_#047857] lg:min-h-[52px] lg:px-6 lg:text-lg"
                 >
                   <Play className="h-5 w-5 fill-current" />
                   <span>繼續播放</span>
@@ -479,7 +479,7 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
               <button
                 type="button"
                 onClick={handleReplay}
-                className="storybook-btn flex min-h-[54px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-2xl bg-[#0EA5E9] px-6 py-3 text-lg font-black text-white shadow-[0_5px_0_#0369A1] lg:text-xl"
+                className="storybook-btn flex min-h-[48px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-2xl bg-[#0EA5E9] px-5 py-2.5 text-base font-black text-white shadow-[0_5px_0_#0369A1] lg:min-h-[52px] lg:px-6 lg:text-lg"
               >
                 <RotateCcw className="h-5 w-5 stroke-[2.5]" />
                 <span>重新播放</span>
@@ -488,7 +488,7 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
               <button
                 type="button"
                 onClick={handleNextTheme}
-                className="storybook-btn flex min-h-[54px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-2xl bg-[#FF6B4A] px-6 py-3 text-lg font-black text-white shadow-[0_5px_0_#C93F21] lg:text-xl"
+                className="storybook-btn flex min-h-[48px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-2xl bg-[#FF6B4A] px-5 py-2.5 text-base font-black text-white shadow-[0_5px_0_#C93F21] lg:min-h-[52px] lg:px-6 lg:text-lg"
               >
                 <SkipForward className="h-5 w-5 stroke-[2.5]" />
                 <span>{isLastVideo ? '完成挑戰' : '下一主題'}</span>
@@ -497,7 +497,7 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
               <button
                 type="button"
                 onClick={handleBackHome}
-                className="storybook-btn flex min-h-[54px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-2xl bg-white px-5 py-3 text-lg font-bold text-slate-700 shadow-[0_5px_0_#CBD5E1] ring-2 ring-slate-200 lg:text-xl"
+                className="storybook-btn flex min-h-[48px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-2xl bg-white px-4 py-2.5 text-base font-bold text-slate-700 shadow-[0_5px_0_#CBD5E1] ring-2 ring-slate-200 lg:min-h-[52px] lg:px-5 lg:text-lg"
               >
                 <Home className="h-5 w-5" />
                 <span>返回首頁</span>
@@ -511,7 +511,7 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
               <button
                 type="button"
                 onClick={handleReplay}
-                className="storybook-btn flex min-h-[54px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-2xl bg-[#0EA5E9] px-7 py-3 text-xl font-black text-white shadow-[0_5px_0_#0369A1] lg:text-2xl"
+                className="storybook-btn flex min-h-[48px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-2xl bg-[#0EA5E9] px-6 py-2.5 text-lg font-black text-white shadow-[0_5px_0_#0369A1] lg:min-h-[52px] lg:text-xl"
               >
                 <RotateCcw className="h-5 w-5 stroke-[2.5]" />
                 <span>重新播放</span>
@@ -520,16 +520,16 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
               <button
                 type="button"
                 onClick={handleNextTheme}
-                className="storybook-btn flex min-h-[54px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-2xl bg-[#FF6B4A] px-8 py-3 text-xl font-black text-white shadow-[0_5px_0_#C93F21] lg:text-2xl"
+                className="storybook-btn flex min-h-[48px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-2xl bg-[#FF6B4A] px-7 py-2.5 text-lg font-black text-white shadow-[0_5px_0_#C93F21] lg:min-h-[52px] lg:text-xl"
               >
                 <span>下一主題</span>
-                <ArrowRight className="h-6 w-6 stroke-[2.75]" />
+                <ArrowRight className="h-5 w-5 stroke-[2.75] lg:h-6 lg:w-6" />
               </button>
 
               <button
                 type="button"
                 onClick={handleBackHome}
-                className="storybook-btn flex min-h-[54px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-2xl bg-white px-6 py-3 text-lg font-bold text-slate-700 shadow-[0_5px_0_#CBD5E1] ring-2 ring-slate-200 lg:text-xl"
+                className="storybook-btn flex min-h-[48px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-2xl bg-white px-5 py-2.5 text-base font-bold text-slate-700 shadow-[0_5px_0_#CBD5E1] ring-2 ring-slate-200 lg:min-h-[52px] lg:text-lg"
               >
                 <Home className="h-5 w-5" />
                 <span>返回首頁</span>
@@ -542,9 +542,9 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
         <div
           role="group"
           aria-label="播放倍數調整"
-          className="flex items-center gap-1.5 rounded-2xl bg-slate-100/95 p-1.5 ring-1 ring-slate-200"
+          className="flex items-center gap-1 rounded-2xl bg-slate-100/95 p-1 ring-1 ring-slate-200"
         >
-          <span className="flex items-center gap-1 px-2 text-sm font-black whitespace-nowrap text-slate-600 lg:text-base">
+          <span className="flex items-center gap-1 px-2 text-sm font-black whitespace-nowrap text-slate-600">
             <Gauge className="h-4 w-4 shrink-0 text-slate-500" />
             <span>倍數</span>
           </span>
@@ -556,7 +556,7 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setPlaybackRate(rate)}
-                className={`min-h-[44px] min-w-[54px] cursor-pointer whitespace-nowrap rounded-xl px-3 py-2 text-base font-black tabular-nums transition-colors ${
+                className={`min-h-[42px] min-w-[50px] cursor-pointer whitespace-nowrap rounded-xl px-2.5 py-1.5 text-sm font-black tabular-nums transition-colors lg:text-base ${
                   isActive
                     ? 'bg-[#0B1D3A] text-white shadow-sm'
                     : 'bg-white text-slate-700 hover:bg-slate-200/80'

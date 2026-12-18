@@ -55,7 +55,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({
       </div>
 
       {/* 主慶祝舞台卡片 */}
-      <section className="storybook-card animate-pop-in relative z-10 flex w-full max-w-[840px] flex-col items-center gap-6 rounded-[2.5rem] bg-gradient-to-b from-white via-[#FFFDF7] to-[#FFF6DD] px-8 py-8 text-center lg:gap-7 lg:px-14 lg:py-10">
+      <section className="storybook-card animate-pop-in relative z-10 flex w-full max-w-[820px] flex-col items-center gap-5 rounded-[2.25rem] bg-gradient-to-b from-white via-[#FFFDF7] to-[#FFF6DD] px-7 py-6 text-center lg:gap-6 lg:px-12 lg:py-8">
         {/* 金色 3D 獎盃 */}
         <div className="relative flex items-center justify-center">
           <Sparkles
@@ -67,7 +67,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({
             className="animate-star-twinkle absolute -right-8 bottom-4 h-8 w-8 text-[#FF6B4A]"
           />
 
-          <div className="h-48 w-48 overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#FFF3C4] to-[#FFD97D] p-3 shadow-inner sm:h-56 sm:w-56 lg:h-64 lg:w-64">
+          <div className="h-40 w-40 overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#FFF3C4] to-[#FFD97D] p-3 shadow-inner sm:h-48 sm:w-48 lg:h-52 lg:w-52">
             <SmartImage
               src={IMAGE_ASSETS.trophyVictory.src}
               alt={IMAGE_ASSETS.trophyVictory.alt}

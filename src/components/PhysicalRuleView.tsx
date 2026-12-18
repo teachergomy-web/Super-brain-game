@@ -21,36 +21,36 @@ export const PhysicalRuleView: React.FC<PhysicalRuleViewProps> = ({
   onBackHome,
 }) => {
   return (
-    <main className="mx-auto flex h-full w-full max-w-[1160px] flex-1 flex-col justify-between gap-5 px-6 py-5 lg:gap-7 lg:px-10 lg:py-7">
+    <main className="mx-auto flex h-full min-h-0 w-full max-w-[1160px] flex-1 flex-col justify-between gap-3 overflow-hidden px-5 py-3.5 lg:gap-5 lg:px-10 lg:py-5">
       {/* 遊戲名稱 */}
-      <header className="shrink-0">
+      <header className="shrink-0 pr-24">
         <p
-          className="font-display text-lg font-black tracking-wider lg:text-xl"
+          className="font-display text-base font-black tracking-wider lg:text-lg"
           style={{ color: accentHex }}
         >
           遊戲規則說明
         </p>
-        <h1 className="font-display text-4xl font-black text-[#0B1D3A] lg:text-6xl">
+        <h1 className="font-display text-3xl font-black text-[#0B1D3A] lg:text-5xl">
           {title}
         </h1>
       </header>
 
       {/* 全寬清晰條列遊戲規則（無插圖） */}
-      <section className="storybook-panel animate-pop-in flex min-h-0 flex-1 flex-col justify-center rounded-[2.25rem] p-7 lg:p-10">
-        <ol className="flex flex-col gap-5 lg:gap-6">
+      <section className="storybook-panel animate-pop-in flex min-h-0 flex-1 flex-col justify-center overflow-y-auto rounded-[2rem] p-5 lg:p-7">
+        <ol className="flex flex-col gap-3 lg:gap-4">
           {rules.map((rule, index) => (
             <li
               key={index}
-              className="flex items-start gap-5 rounded-2xl p-5 lg:p-6"
+              className="flex items-start gap-4 rounded-2xl p-3.5 lg:gap-5 lg:p-4"
               style={{ backgroundColor: surfaceBg }}
             >
               <span
-                className="font-display flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl text-3xl font-black text-white tabular-nums lg:h-15 lg:w-15 lg:text-4xl"
+                className="font-display flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-2xl font-black text-white tabular-nums lg:h-13 lg:w-13 lg:text-3xl"
                 style={{ backgroundColor: accentHex }}
               >
                 {index + 1}
               </span>
-              <p className="pt-1.5 text-xl leading-relaxed font-black text-[#0B1D3A] lg:text-3xl lg:leading-snug">
+              <p className="pt-1 text-lg leading-relaxed font-black text-[#0B1D3A] lg:text-2xl lg:leading-snug">
                 {rule}
               </p>
             </li>
@@ -59,11 +59,11 @@ export const PhysicalRuleView: React.FC<PhysicalRuleViewProps> = ({
       </section>
 
       {/* 下方僅保留：返回首頁按鈕 */}
-      <footer className="flex shrink-0 items-center justify-start">
+      <footer className="flex shrink-0 items-center justify-start pt-1">
         <button
           type="button"
           onClick={onBackHome}
-          className="storybook-btn flex min-h-[58px] cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-2xl bg-white px-8 py-3.5 text-lg font-bold text-slate-700 shadow-[0_5px_0_#CBD5E1] ring-2 ring-slate-200 focus-visible:outline-4 focus-visible:outline-sky-500 lg:text-xl"
+          className="storybook-btn flex min-h-[52px] cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-2xl bg-white px-7 py-3 text-lg font-bold text-slate-700 shadow-[0_5px_0_#CBD5E1] ring-2 ring-slate-200 focus-visible:outline-4 focus-visible:outline-sky-500 lg:text-xl"
         >
           <ArrowLeft className="h-5 w-5 stroke-[2.75]" />
           <span>返回首頁</span>

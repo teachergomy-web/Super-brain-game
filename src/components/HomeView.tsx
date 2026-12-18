@@ -19,7 +19,7 @@ interface HomeViewProps {
  */
 export const HomeView: React.FC<HomeViewProps> = ({ onSelectChallenge }) => {
   return (
-    <main className="relative flex h-full w-full flex-1 flex-col items-center justify-between overflow-hidden px-6 py-6 lg:px-12 lg:py-9">
+    <main className="relative flex h-full min-h-0 w-full flex-1 flex-col items-center justify-between overflow-hidden px-6 py-4 lg:px-12 lg:py-6">
       {/* 全畫面融合式 16:9 主視覺背景（左大腦、右獎盃、統一光影與草地） */}
       <div className="pointer-events-none absolute inset-0 -z-0">
         <SmartImage
@@ -31,7 +31,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectChallenge }) => {
 
       {/* 上方中央：極具份量與高對比的活動主標題 */}
       <header className="relative z-10 flex w-full shrink-0 justify-center pt-1 text-center lg:pt-2">
-        <h1 className="font-display hero-title-halo text-5xl leading-tight font-black tracking-[0.06em] text-[#0B1D3A] sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
+        <h1 className="font-display hero-title-halo text-5xl leading-tight font-black tracking-[0.06em] text-[#0B1D3A] sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
           超腦力特訓賽
         </h1>
       </header>
@@ -39,20 +39,20 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectChallenge }) => {
       {/* 中央開放區域：垂直排列三個大型橫向按鈕（精準位於左側大腦與右側獎盃之間） */}
       <section
         aria-label="三種玩法入口"
-        className="relative z-10 my-auto flex w-full max-w-[400px] flex-col items-stretch justify-center gap-5 sm:max-w-[440px] lg:max-w-[470px] lg:gap-6"
+        className="relative z-10 my-auto flex w-full max-w-[400px] flex-col items-stretch justify-center gap-4 sm:max-w-[440px] lg:max-w-[470px] lg:gap-5"
       >
         {HOME_CHALLENGES.map((challenge) => (
           <button
             key={challenge.id}
             type="button"
             onClick={() => onSelectChallenge(challenge.targetScreen)}
-            className={`storybook-btn group flex min-h-[82px] w-full cursor-pointer items-center justify-between rounded-[1.75rem] border-3 border-white/85 px-8 py-4 text-left text-white focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#0B1D3A] lg:min-h-[96px] lg:px-10 ${challenge.buttonBg} ${challenge.buttonShadow}`}
+            className={`storybook-btn group flex min-h-[76px] w-full cursor-pointer items-center justify-between rounded-[1.75rem] border-3 border-white/85 px-8 py-3.5 text-left text-white focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#0B1D3A] lg:min-h-[88px] lg:px-10 ${challenge.buttonBg} ${challenge.buttonShadow}`}
           >
-            <span className="font-display whitespace-nowrap text-3xl font-black tracking-wider lg:text-[2.35rem]">
+            <span className="font-display whitespace-nowrap text-3xl font-black tracking-wider lg:text-[2.25rem]">
               {challenge.title}
             </span>
 
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/25 transition-transform duration-150 group-hover:translate-x-1.5 lg:h-14 lg:w-14">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/25 transition-transform duration-150 group-hover:translate-x-1.5 lg:h-13 lg:w-13">
               <ArrowRight className="h-7 w-7 stroke-[3]" />
             </span>
           </button>
@@ -60,7 +60,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectChallenge }) => {
       </section>
 
       {/* 底部平衡留白，讓草地前景與左右主視覺角色完整展現 */}
-      <div className="h-3 shrink-0 lg:h-6" aria-hidden="true" />
+      <div className="h-2 shrink-0 lg:h-4" aria-hidden="true" />
     </main>
   );
 };
