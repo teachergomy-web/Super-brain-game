@@ -1,0 +1,6 @@
+{
+  "name": "超腦力特訓賽",
+  "description": "專為國小學生設計的互動闖關遊戲網站，包含節奏感挑戰、聽力雷達與感應接龍三大挑戰關卡，支援平板觸控與16:9全螢幕投影播放。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
