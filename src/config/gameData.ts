@@ -47,26 +47,33 @@ export interface RhythmVideoItem {
   borderHex: string;
 }
 
+/** 依據 Vite base 設定自動補齊部署子路徑（例如 /Super-brain-game/） */
+const BASE_URL = import.meta.env.BASE_URL;
+const withBase = (assetPath: string): string =>
+  `${BASE_URL}${assetPath.replace(/^\/+/, '')}`;
+
 /** 圖片素材集中管理 */
 export const IMAGE_ASSETS = {
   heroHome: {
-    src: '/src/assets/images/hero_home_keyvisual_1797581065901.jpg',
+    src: withBase('src/assets/images/hero_home_keyvisual_1797581065901.jpg'),
     alt: '超腦力特訓賽主視覺：左側舉啞鈴的可愛 3D 大腦角色與右側金色 3D 獎盃融合在陽光童話草地背景中',
   },
   sceneRhythm: {
-    src: '/src/assets/images/scene_rhythm_challenge_1797581065911.jpg',
+    src: withBase('src/assets/images/scene_rhythm_challenge_1797581065911.jpg'),
     alt: '節奏感挑戰 3D 遊戲情境插圖：小朋友在陽光舞台上跟著音樂節拍歡樂作答',
   },
   sceneRadar: {
-    src: '/src/assets/images/scene_listening_radar_teacher_1797579933450.jpg',
+    src: withBase(
+      'src/assets/images/scene_listening_radar_teacher_1797579933450.jpg'
+    ),
     alt: '聽力雷達 3D 遊戲情境插圖：老師在桌前出題，參賽學生準備聽指令搶紙杯',
   },
   sceneChain: {
-    src: '/src/assets/images/scene_chain_reaction_1797578947344.jpg',
+    src: withBase('src/assets/images/scene_chain_reaction_1797578947344.jpg'),
     alt: '感應接龍 3D 遊戲情境插圖：小朋友在舞台上跟著節拍拍手接龍',
   },
   trophyVictory: {
-    src: '/src/assets/images/trophy_victory_gold_1797578945207.jpg',
+    src: withBase('src/assets/images/trophy_victory_gold_1797578945207.jpg'),
     alt: '超腦力特訓賽金色 3D 冠軍獎盃',
   },
 } as const;
@@ -110,16 +117,19 @@ export const HOME_CHALLENGES: HomeChallengeOption[] = [
 // ============================================================================
 export const VIDEO_UPLOAD_SLOTS = {
   /** 【影片一上傳位置 — 已匯入】主題一：字體顏色 */
-  video1ColorSlow:
-    '/assets/aistudio/video_645512046871838760-ExDfkpMV_94b76bc9.mp4',
+  video1ColorSlow: withBase(
+    'assets/aistudio/video_645512046871838760-ExDfkpMV_94b76bc9.mp4'
+  ),
 
   /** 【影片二上傳位置 — 已匯入】主題二：台語挑戰 */
-  video2TaiwaneseMedium:
-    '/assets/aistudio/video_645511338923130882-z2vKKpA6_a33a9c8e.mp4',
+  video2TaiwaneseMedium: withBase(
+    'assets/aistudio/video_645511338923130882-z2vKKpA6_a33a9c8e.mp4'
+  ),
 
   /** 【影片三上傳位置 — 已匯入】主題三：台語挑戰 */
-  video3TaiwaneseFast:
-    '/assets/aistudio/video_645511651281338682-GaMuBlYP_0f5e502a.mp4',
+  video3TaiwaneseFast: withBase(
+    'assets/aistudio/video_645511651281338682-GaMuBlYP_0f5e502a.mp4'
+  ),
 } as const;
 
 /** 第一種玩法：節奏感挑戰 — 3 支獨立影片架構（速度由老師透過倍數控制自行決定） */
