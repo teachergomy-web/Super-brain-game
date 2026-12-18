@@ -116,10 +116,8 @@ export const HOME_CHALLENGES: HomeChallengeOption[] = [
 //      若更改檔名或改用外部影片連結，請直接修改下方 3 個路徑。
 // ============================================================================
 export const VIDEO_UPLOAD_SLOTS = {
-  /** 【影片一上傳位置 — 已匯入】主題一：字體顏色 */
-  video1ColorSlow: withBase(
-    'assets/aistudio/video_645512046871838760-ExDfkpMV_94b76bc9.mp4'
-  ),
+  /** 【影片一上傳位置 — 已匯入並完成網頁 faststart 優化】主題一：字體顏色 */
+  video1ColorSlow: withBase('assets/videos/video1-color-slow.mp4'),
 
   /** 【影片二上傳位置 — 已匯入】主題二：台語挑戰 */
   video2TaiwaneseMedium: withBase(
@@ -142,7 +140,7 @@ export const RHYTHM_VIDEOS: RhythmVideoItem[] = [
     title: '字體顏色',
     displayName: '字體顏色',
     rule: '跟著音樂節拍，說出字的顏色，不是字音。',
-    videoFileName: 'video_645512046871838760-ExDfkpMV_94b76bc9.mp4',
+    videoFileName: 'video1-color-slow.mp4',
     videoSrc: VIDEO_UPLOAD_SLOTS.video1ColorSlow, // ← 影片一實際讀取路徑
     placeholderDurationSec: 12,
     accentHex: '#FF6B4A',

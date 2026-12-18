@@ -146,18 +146,23 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
     ]
   );
 
-  /** 執行影片播放並套用目前選擇的倍數 */
+  /** 執行影片播放並套用目前選擇的倍數（只要影片非錯誤佔位狀態，一律直接播放真實影片元件） */
   const startActualPlayback = useCallback(
     (fromStart: boolean) => {
       setAutoplayBlocked(false);
-      if (mediaMode === 'video' && videoRef.current) {
+      if (mediaMode !== 'placeholder' && videoRef.current) {
         videoRef.current.playbackRate = playbackRateRef.current;
         if (fromStart) {
-          videoRef.current.currentTime = 0;
+          try {
+            videoRef.current.currentTime = 0;
+          } catch {
+            // 若中繼資料尚未就緒則從頭播放即可
+          }
         }
         videoRef.current
           .play()
           .then(() => {
+            setMediaMode('video');
             setPhase('playing');
           })
           .catch(() => {
@@ -187,7 +192,7 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
   /** 控制：暫停影片 */
   const handlePause = () => {
     if (phase !== 'playing') return;
-    if (mediaMode === 'video' && videoRef.current) {
+    if (mediaMode !== 'placeholder' && videoRef.current) {
       videoRef.current.pause();
     } else {
       clearPlaceholderTimer();
@@ -277,6 +282,12 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
             playsInline
             preload="auto"
             controls={false}
+            onLoadedMetadata={() => {
+              setMediaMode('video');
+              if (videoRef.current) {
+                videoRef.current.playbackRate = playbackRateRef.current;
+              }
+            }}
             onLoadedData={() => {
               setMediaMode('video');
               if (videoRef.current) {
@@ -286,12 +297,12 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
             onError={() => setMediaMode('placeholder')}
             onEnded={handleVideoFinished}
             className={`h-full w-full bg-slate-950 object-contain ${
-              mediaMode === 'video' ? 'block' : 'hidden'
+              mediaMode === 'placeholder' ? 'hidden' : 'block'
             }`}
           />
 
-          {/* 尚未匯入影片時的清晰佔位播放畫面 */}
-          {mediaMode !== 'video' && (
+          {/* 僅在確實未匯入影片（載入錯誤）時顯示佔位畫面，避免影片載入中誤判成佔位畫面 */}
+          {mediaMode === 'placeholder' && (
             <div className="flex h-full w-full flex-col items-center justify-between bg-gradient-to-br from-[#F4FAFF] via-[#FFFFFF] to-[#FFF9EE] p-6 text-center lg:p-10">
               <div className="flex w-full items-center justify-between border-b border-slate-200/80 pb-3 text-sm font-bold text-slate-500 lg:text-base">
                 <span className="flex items-center gap-2 text-[#0B1D3A]">
