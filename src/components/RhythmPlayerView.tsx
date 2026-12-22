@@ -22,7 +22,7 @@ interface RhythmPlayerViewProps {
 type MediaMode = 'loading' | 'video' | 'placeholder';
 type PlayerPhase = 'ready' | 'countdown' | 'playing' | 'paused' | 'ended';
 
-const PLAYBACK_RATES = [0.75, 1, 1.25, 1.5] as const;
+const PLAYBACK_RATES = [0.5, 0.75, 1, 1.25] as const;
 type PlaybackRate = (typeof PLAYBACK_RATES)[number];
 
 function formatSeconds(sec: number): string {
@@ -37,7 +37,7 @@ function formatSeconds(sec: number): string {
  * - 固定 3 支獨立影片（影片一：字體顏色 / 影片二：台語挑戰 / 影片三：台語挑戰）
  * - 每支影片開始前必須由老師按下「倒數開始」→ 3、2、1 倒數 → 播放影片
  * - 影片結束後停止，等待老師手動點選「重新播放」或「下一主題」，絕不自動連續播放
- * - 教師控制按鈕與倍數調整（0.75x / 1x / 1.25x / 1.5x）固定顯示於影片下方
+ * - 教師控制按鈕與倍數調整（0.5x / 0.75x / 1x / 1.25x）固定顯示於影片下方
  */
 export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
   onBackHome,
@@ -94,7 +94,7 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
     };
   }, [videoIndex, stopCurrentPlayback]);
 
-  /** 即時同步影片播放倍數（0.75 / 1 / 1.25 / 1.5） */
+  /** 即時同步影片播放倍數（0.5 / 0.75 / 1 / 1.25） */
   useEffect(() => {
     playbackRateRef.current = playbackRate;
     if (videoRef.current) {
@@ -422,7 +422,7 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
         </div>
       </section>
 
-      {/* 固定顯示於影片下方的教師控制列（含倍數調整 0.75 / 1 / 1.25 / 1.5） */}
+      {/* 固定顯示於影片下方的教師控制列（含倍數調整 0.5 / 0.75 / 1 / 1.25） */}
       <footer
         aria-label="教師影片控制列"
         className="storybook-panel flex shrink-0 flex-wrap items-center justify-between gap-2.5 rounded-[1.25rem] px-3.5 py-2.5 lg:gap-3 lg:rounded-[1.5rem] lg:px-5 lg:py-3"
@@ -538,7 +538,7 @@ export const RhythmPlayerView: React.FC<RhythmPlayerViewProps> = ({
           )}
         </div>
 
-        {/* 右側：三支影片共用之播放倍數調整（0.75 / 1 / 1.25 / 1.5） */}
+        {/* 右側：三支影片共用之播放倍數調整（0.5 / 0.75 / 1 / 1.25） */}
         <div
           role="group"
           aria-label="播放倍數調整"
